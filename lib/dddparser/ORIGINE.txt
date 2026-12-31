@@ -1,0 +1,2 @@
+dddparser 0.3.1 (commit ac86cd0, 2026-12-20) - https://github.com/assettrackhq/dddparser - licenza MIT
+Convertito da TypeScript togliendo i tipi; logica non modificata.

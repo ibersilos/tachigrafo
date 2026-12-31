@@ -561,7 +561,7 @@ body{background:var(--gray);color:var(--black);overflow-x:hidden;}
   <!-- ═══ EU 561 COMPLIANCE ═══ -->
   <div id="sezCompliance" class="section">
 
-    <div id="reportBox"><div class="card"><div class="lbl">Carica il file .ddd della scheda per vedere il report.</div></div></div>
+    <div id="reportBox"><div class="card"><div class="lbl">Carica il file .ddd della scheda o del tachigrafo per vedere il report.</div></div></div>
 
     <div class="card gray">
       <div class="card-title gray">
@@ -758,7 +758,7 @@ async function caricaDdd(input) {
   box.replaceChildren();
   for (const file of files) {
     let p = null;
-    try { p = DDD.parse(await file.arrayBuffer(), ['HD562HG']); } catch (e) {}
+    try { p = await DDD.parse(await file.arrayBuffer(), ['HD562HG']); } catch (e) { console.error(e); }
     const card = document.createElement('div');
     card.className = 'card ' + (p ? 'green' : 'gray');
     const riga = (k, v) => {
@@ -788,8 +788,9 @@ async function caricaDdd(input) {
       riga('Tipo', 'Unita di bordo (tachigrafo)');
       riga('Targa', p.vrn || 'non trovata nel file');
     }
+    p.mio = mio;
     _ddd.push({ file, p, mio });
-    if (p.tipo === 'scheda') {
+    if (p.tipo === 'scheda' || p.tipo === 'vu') {
       REPORT.mostra($('reportBox'), p);
       const vai = document.createElement('button'); vai.className = 'btn-secondary'; vai.textContent = 'Apri il report completo';
       vai.onclick = () => showSection('sezCompliance', document.querySelectorAll('.nav-tab')[4]);
