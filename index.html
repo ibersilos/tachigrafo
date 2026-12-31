@@ -249,7 +249,7 @@ body{background:var(--gray);color:var(--black);overflow-x:hidden;}
         <div class="kpi-box-label">Scarichi effettuati</div>
       </div>
       <div class="kpi-box green">
-        <div class="kpi-box-val green">0</div>
+        <div class="kpi-box-val green" id="kpiEventi">—</div>
         <div class="kpi-box-label">Eventi registrati</div>
       </div>
     </div>
@@ -283,21 +283,18 @@ body{background:var(--gray);color:var(--black);overflow-x:hidden;}
     <div class="card green">
       <div class="card-title green" id="cardTitleAttivita">
         <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        Attivita rilevata — <span id="infoDataAttivita">07/08/2026</span>
+        Attivita rilevata — <span id="infoDataAttivita">—</span>
       </div>
-      <div class="info-row"><span class="info-key">Km registrati</span><span class="info-val" id="infoKmScarico" style="font-size:1.1rem;font-weight:800;color:var(--green);">229 km</span></div>
-      <div class="info-row"><span class="info-key">Veicolo</span><span class="info-val" id="infoVeicoloScarico" style="font-family:var(--mono);">HD562HG</span></div>
-      <div class="info-row"><span class="info-key">Odometto al scarico</span><span class="info-val" id="infoOdometroScarico" style="font-family:var(--mono);">2.990.186 km</span></div>
-      <div class="info-row"><span class="info-key">Giorni nel buffer</span><span class="info-val" id="infoGiorniBuf">1 giorno completo</span></div>
+      <div class="info-row"><span class="info-key">Km registrati</span><span class="info-val" id="infoKmScarico" style="font-size:1.1rem;font-weight:800;color:var(--green);">—</span></div>
+      <div class="info-row"><span class="info-key">Veicolo</span><span class="info-val" id="infoVeicoloScarico" style="font-family:var(--mono);">—</span></div>
+      <div class="info-row"><span class="info-key">Odometto al scarico</span><span class="info-val" id="infoOdometroScarico" style="font-family:var(--mono);">—</span></div>
+      <div class="info-row"><span class="info-key">Giorni nel buffer</span><span class="info-val" id="infoGiorniBuf">—</span></div>
     </div>
 
     <!-- INFRAZIONI 56gg -->
-    <div class="card" style="border-left:4px solid var(--green);">
-      <div class="card-title" style="color:var(--green);">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        Infrazioni ultimi 56 giorni
-      </div>
-      <div style="color:var(--green);font-weight:600;font-size:0.92rem;padding:4px 0;">Nessuna infrazione nel periodo sanzionabile</div>
+    <div class="card">
+      <div class="card-title">Infrazioni ultimi 56 giorni</div>
+      <div id="infrBox" style="font-weight:600;font-size:0.92rem;padding:4px 0;">Carica il file .ddd della scheda</div>
     </div>
 
     <!-- VU -->
@@ -564,57 +561,7 @@ body{background:var(--gray);color:var(--black);overflow-x:hidden;}
   <!-- ═══ EU 561 COMPLIANCE ═══ -->
   <div id="sezCompliance" class="section">
 
-    <div class="card">
-      <div class="card-title">
-        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Ore guida — settimana corrente
-      </div>
-      <canvas id="chartOre" style="width:100%;max-height:180px;"></canvas>
-      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
-        <div style="background:#e8f5e9;border-radius:6px;padding:4px 10px;font-size:0.7rem;font-weight:700;color:#2e7d32;">Settimana: 35h / 56h max</div>
-        <div style="background:#e8f5e9;border-radius:6px;padding:4px 10px;font-size:0.7rem;font-weight:700;color:#2e7d32;">Guida est.: 0 / 2 gg</div>
-      </div>
-    </div>
-
-    <div class="card blue">
-      <div class="card-title blue">
-        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        Limiti Reg. (CE) 561/2006 — AC
-      </div>
-      <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#bbb;margin-bottom:8px;">GUIDA</div>
-      <div class="comp-row">
-        <div class="comp-label">Giornaliera normale <strong>(max 9h)</strong><br><span style="font-size:0.68rem;color:#bbb;">Art. 6(1)</span></div>
-        <div style="flex:1"><div class="prog-wrap"><div class="prog-bar green" style="width:72%;"></div></div></div>
-        <div class="comp-val" style="color:var(--green);">6.5h</div>
-      </div>
-      <div class="comp-row">
-        <div class="comp-label">Settimanale <strong>(max 56h)</strong><br><span style="font-size:0.68rem;color:#bbb;">Art. 6(2)</span></div>
-        <div style="flex:1"><div class="prog-wrap"><div class="prog-bar green" style="width:63%;"></div></div></div>
-        <div class="comp-val" style="color:var(--green);">35h</div>
-      </div>
-      <div class="comp-row">
-        <div class="comp-label">Bisettimanale <strong>(max 90h)</strong><br><span style="font-size:0.68rem;color:#bbb;">Art. 6(3)</span></div>
-        <div style="flex:1"><div class="prog-wrap"><div class="prog-bar green" style="width:60%;"></div></div></div>
-        <div class="comp-val" style="color:var(--green);">54h</div>
-      </div>
-      <div class="comp-row">
-        <div class="comp-label">Continuata <strong>(max 4h30)</strong><br><span style="font-size:0.68rem;color:#bbb;">Art. 7</span></div>
-        <div style="flex:1"><div class="prog-wrap"><div class="prog-bar green" style="width:66%;"></div></div></div>
-        <div class="comp-val" style="color:var(--green);">3h</div>
-      </div>
-      <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#bbb;margin:10px 0 8px;">RIPOSO</div>
-      <div class="comp-row">
-        <div class="comp-label">Giornaliero normale <strong>(min 11h)</strong><br><span style="font-size:0.68rem;color:#bbb;">Art. 8(1)</span></div>
-        <div class="comp-val" style="color:var(--green);">11h OK</div>
-      </div>
-      <div class="comp-row">
-        <div class="comp-label">Settimanale normale <strong>(min 45h)</strong><br><span style="font-size:0.68rem;color:#bbb;">Art. 8(6)</span></div>
-        <div class="comp-val" style="color:var(--green);">45h OK</div>
-      </div>
-      <div style="margin-top:12px;padding:10px 12px;background:#e8f5e9;border-radius:8px;font-size:0.78rem;color:#2e7d32;font-weight:700;">
-        Nessuna infrazione nell'ultimo periodo scaricato (10/07 — 07/08/2026).
-      </div>
-    </div>
+    <div id="reportBox"><div class="card"><div class="lbl">Carica il file .ddd della scheda per vedere il report.</div></div></div>
 
     <div class="card gray">
       <div class="card-title gray">
@@ -649,6 +596,7 @@ body{background:var(--gray);color:var(--black);overflow-x:hidden;}
 <div class="toast" id="toast"></div>
 
 <script src="ddd.js"></script>
+<script src="report.js"></script>
 <script>
 document.getElementById('dateDisplay').textContent = new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'});
 
@@ -841,6 +789,12 @@ async function caricaDdd(input) {
       riga('Targa', p.vrn || 'non trovata nel file');
     }
     _ddd.push({ file, p, mio });
+    if (p.tipo === 'scheda') {
+      REPORT.mostra($('reportBox'), p);
+      const vai = document.createElement('button'); vai.className = 'btn-secondary'; vai.textContent = 'Apri il report completo';
+      vai.onclick = () => showSection('sezCompliance', document.querySelectorAll('.nav-tab')[4]);
+      card.append(vai);
+    }
     if (mio) {
       const lab = document.createElement('div'); lab.className = 'lbl';
       lab.textContent = 'Data dello scarico (controlla prima di registrare)';
@@ -868,13 +822,13 @@ function registraDdd(n) {
   const ultimo = localStorage.getItem(scheda ? SCHEDA_KEY : VU_KEY);
   if (ultimo && data < ultimo) { showToast('Esiste già uno scarico piu recente: ' + _fmt(ultimo)); return; }
   if (scheda) {
+    REPORT.mostra($('reportBox'), p);
     updateCardDisplay({
       holderFirstname: p.holderFirstname, holderSurname: p.holderSurname,
       cardNumber: p.cardNumber, validityEnd: p.validityEnd,
       lastSessionDate: p.to, lastVehicleVRN: p.vrn
     });
     if (p.last) $('infoKmScarico').textContent = p.last.km.toLocaleString('it-IT') + ' km';
-    $('infoOdometroScarico').textContent = '—';
     if (p.days) $('infoGiorniBuf').textContent = `${p.days} giorni`;
     registraScarico();
   } else registraVu();

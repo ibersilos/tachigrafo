@@ -31,11 +31,55 @@
       if (len < 12 || len > n) break;
       const ts = at(pos + 4) * 0x1000000 + ((at(pos + 5) << 16) | (at(pos + 6) << 8) | at(pos + 7));
       const date = iso(ts);
-      if (date) days.push({ date, km: r16(pos + 10) });
+      const changes = [];
+      for (let o = 12; o + 2 <= len; o += 2) {
+        const w = r16(pos + o);
+        // bit: slot(15) equipaggio(14) scheda non inserita(13) attivita(12-11) minuto(10-0)
+        const out = (w >> 13) & 1, known = !out || ((w >> 14) & 1);
+        changes.push({ min: w & 0x7ff, act: known ? ['riposo', 'disponibilita', 'lavoro', 'guida'][(w >> 11) & 3] : 'ignoto', inserted: !out });
+      }
+      if (date) days.push({ date, km: r16(pos + 10), changes });
       if (pos % n === newest % n) return days.length ? days : null;
       pos = (pos + len) % n;
     }
     return null; // ultimo record non raggiunto: dati incompleti, meglio nessun periodo
+  }
+
+  const plate = (b, i) => latin(b, i + 2, i + 15); // nazione(1) codePage(1) targa(13)
+
+  // EF_Vehicles_Used: puntatore(2) + record da 31 byte
+  function vehicles(v) {
+    const out = [];
+    for (let i = 2; v && i + 31 <= v.length; i += 31) {
+      const from = u32(v, i + 6);
+      if (!iso(from)) continue;
+      const to = u32(v, i + 10), a = (v[i] << 16) | u16(v, i + 1), z = (v[i + 3] << 16) | u16(v, i + 4);
+      out.push({ vrn: plate(v, i + 14), from, to: iso(to) ? to : null, odoFrom: a, odoTo: z === 0xffffff ? null : z });
+    }
+    return out.sort((x, y) => x.from - y.from);
+  }
+
+  // EF_Places (Gen1): puntatore(1) + record da 10 byte
+  function places(v) {
+    const out = [];
+    for (let i = 1; v && i + 10 <= v.length; i += 10) {
+      const t = u32(v, i);
+      if (!iso(t)) continue;
+      out.push({ time: t, type: v[i + 4], country: v[i + 5], odo: (v[i + 7] << 16) | u16(v, i + 8) });
+    }
+    return out.sort((x, y) => x.time - y.time);
+  }
+
+  // EF_Events_Data / EF_Faults_Data: record da 24 byte
+  function records(v) {
+    const out = [];
+    for (let i = 0; v && i + 24 <= v.length; i += 24) {
+      const code = v[i], from = u32(v, i + 1);
+      if (!code || !iso(from)) continue;
+      const to = u32(v, i + 5);
+      out.push({ code, from, to: iso(to) ? to : null, vrn: plate(v, i + 9) });
+    }
+    return out.sort((x, y) => x.from - y.from);
   }
 
   function parseCard(b) {
@@ -53,8 +97,14 @@
     };
     const cur = get(0x0507); // sessionOpenTime(4) nazione(1) codePage(1) targa(13)
     if (cur && cur.length >= 19) r.vrn = latin(cur, 6, 19) || null;
+    const only = fid => blocks[fid + ':0']; // i record Gen2 hanno lunghezze diverse
+    r.vehicles = vehicles(only(0x0505));
+    r.places = places(only(0x0506));
+    r.events = records(only(0x0502));
+    r.faults = records(only(0x0503));
     const days = activity(get(0x0504));
     if (days) {
+      r.allDays = days;
       r.days = days.length;
       r.from = days[0].date;
       r.to = days[days.length - 1].date;
