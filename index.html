@@ -260,9 +260,9 @@ body{background:var(--gray);color:var(--black);overflow-x:hidden;}
         <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
         Scheda conducente — AC
       </div>
-      <div class="info-row"><span class="info-key">Titolare</span><span class="info-val">Alessandro Chiarin</span></div>
-      <div class="info-row"><span class="info-key">N. scheda</span><span class="info-val" style="font-family:var(--mono);font-size:0.82rem;">I1000003421080</span></div>
-      <div class="info-row"><span class="info-key">Scadenza scheda</span><span class="info-val">29/07/2027</span></div>
+      <div class="info-row"><span class="info-key">Titolare</span><span class="info-val" id="infoTitolare">Alessandro Chiarin</span></div>
+      <div class="info-row"><span class="info-key">N. scheda</span><span class="info-val" id="infoNumScheda" style="font-family:var(--mono);font-size:0.82rem;">I1000003421080</span></div>
+      <div class="info-row"><span class="info-key">Scadenza scheda</span><span class="info-val" id="infoScadenzaScheda">29/07/2027</span></div>
       <div class="info-row"><span class="info-key">Ultimo scarico</span><span class="info-val" id="infoUltimoScarico" style="font-weight:800;">—</span></div>
       <div class="info-row"><span class="info-key">Prossimo scarico entro</span><span class="info-val" id="infoProssimoScarico" style="font-weight:800;">—</span></div>
       <div class="info-row"><span class="info-key">Frequenza max</span><span class="info-val">28 giorni</span></div>
@@ -281,14 +281,14 @@ body{background:var(--gray);color:var(--black);overflow-x:hidden;}
 
     <!-- ATTIVITA OGGI -->
     <div class="card green">
-      <div class="card-title green">
+      <div class="card-title green" id="cardTitleAttivita">
         <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        Attivita rilevata — 07/08/2026
+        Attivita rilevata — <span id="infoDataAttivita">07/08/2026</span>
       </div>
-      <div class="info-row"><span class="info-key">Km registrati</span><span class="info-val" style="font-size:1.1rem;font-weight:800;color:var(--green);">229 km</span></div>
-      <div class="info-row"><span class="info-key">Veicolo</span><span class="info-val" style="font-family:var(--mono);">HD562HG</span></div>
-      <div class="info-row"><span class="info-key">Odometto al scarico</span><span class="info-val" style="font-family:var(--mono);">2.990.186 km</span></div>
-      <div class="info-row"><span class="info-key">Giorni nel buffer</span><span class="info-val">1 giorno completo</span></div>
+      <div class="info-row"><span class="info-key">Km registrati</span><span class="info-val" id="infoKmScarico" style="font-size:1.1rem;font-weight:800;color:var(--green);">229 km</span></div>
+      <div class="info-row"><span class="info-key">Veicolo</span><span class="info-val" id="infoVeicoloScarico" style="font-family:var(--mono);">HD562HG</span></div>
+      <div class="info-row"><span class="info-key">Odometto al scarico</span><span class="info-val" id="infoOdometroScarico" style="font-family:var(--mono);">2.990.186 km</span></div>
+      <div class="info-row"><span class="info-key">Giorni nel buffer</span><span class="info-val" id="infoGiorniBuf">1 giorno completo</span></div>
     </div>
 
     <!-- INFRAZIONI 56gg -->
@@ -435,6 +435,7 @@ body{background:var(--gray);color:var(--black);overflow-x:hidden;}
           <div class="lbl" style="margin-bottom:6px;">Data scarico effettuato</div>
           <input type="date" id="inputDataScarico" style="width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:0.95rem;font-family:'DM Sans',sans-serif;font-weight:600;color:var(--black);background:#fff;">
         </div>
+        <button class="btn-secondary" onclick="$('fileDdd').click()">Carica file .ddd dalla chiavetta</button>
         <button class="btn-primary" id="btnRegistraScarico" onclick="registraScarico()">
           <svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
           Registra scarico
@@ -468,12 +469,12 @@ body{background:var(--gray);color:var(--black);overflow-x:hidden;}
         Unita di bordo — HD562HG
       </div>
       <div style="border:2px dashed var(--border);border-radius:10px;padding:28px 16px;text-align:center;cursor:pointer;transition:border-color 0.2s;margin-bottom:14px;"
-           onclick="showToast('Collegare HD562HG via USB o selezionare file .ddd')">
+           onclick="$('fileDdd').click()">
         <svg viewBox="0 0 24 24" style="width:36px;height:36px;stroke:#ccc;fill:none;stroke-width:1.5;margin-bottom:10px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         <div style="font-weight:700;font-size:0.92rem;margin-bottom:3px;">Seleziona file .ddd</div>
         <div style="font-size:0.78rem;color:var(--text-dim);">VDO DTCO 4.0 / 3.3 / 2.0</div>
       </div>
-      <button class="btn-primary yellow" onclick="showToast('Collegare HD562HG via USB')">
+      <button class="btn-primary yellow" onclick="$('fileDdd').click()">
         <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         Carica file .ddd
       </button>
@@ -640,10 +641,14 @@ body{background:var(--gray);color:var(--black);overflow-x:hidden;}
 
   </div>
 
+  <input type="file" id="fileDdd" accept=".ddd,.DDD" multiple style="display:none" onchange="caricaDdd(this)">
+  <div id="dddEsito"></div>
+
 </div><!-- /container -->
 
 <div class="toast" id="toast"></div>
 
+<script src="ddd.js"></script>
 <script>
 document.getElementById('dateDisplay').textContent = new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'});
 
@@ -743,6 +748,7 @@ async function leggiScheda() {
       document.getElementById('readerTitle').textContent = 'Scheda scaricata';
       document.getElementById('readerSub').textContent = `${d.filename} — ${d.bytes} byte — ${d.efCount} EF`;
       showToast(`Scheda scaricata e archiviata su Drive — ${d.filename}`);
+      if (d.parsed) updateCardDisplay(d.parsed);
       // registra automaticamente lo scarico
       const inp = document.getElementById('inputDataScarico');
       if (inp && !inp.value) inp.value = dateVal;
@@ -754,18 +760,144 @@ async function leggiScheda() {
       showToast('Errore bridge: ' + e.message);
     }
   } else {
-    // sim fallback
-    setTimeout(() => {
-      box.className = 'reader-box connected';
-      document.getElementById('readerTitle').textContent = 'Scheda letta';
-      document.getElementById('readerSub').textContent = 'Alessandro Chiarin — Scheda Conducente';
-      showToast('Bridge offline — lettura simulata');
-    }, 2200);
+    box.className = 'reader-box';
+    document.getElementById('readerTitle').textContent = 'Nessuna lettura';
+    document.getElementById('readerSub').textContent = 'Lettore non collegato: carica il file .ddd della chiavetta';
+    showToast('Scheda NON letta');
   }
   if (btn) { btn.disabled = false; btn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Leggi scheda'; }
 }
 
 function simRead() { leggiScheda(); }
+
+function updateCardDisplay(p) {
+  if (!p) return;
+  const el = id => document.getElementById(id);
+  const fmtIso = s => { if (!s) return null; const [y,m,d] = s.split('-'); return `${d}/${m}/${y}`; };
+
+  // Scheda conducente
+  const nome = [p.holderFirstname, p.holderSurname].filter(Boolean).join(' ');
+  if (nome  && el('infoTitolare'))      el('infoTitolare').textContent      = nome;
+  if (p.cardNumber && el('infoNumScheda'))  el('infoNumScheda').textContent = p.cardNumber;
+  const exp = fmtIso(p.validityEnd || p.expiryDate);
+  if (exp   && el('infoScadenzaScheda')) el('infoScadenzaScheda').textContent = exp;
+
+  // Card ATTIVITA OGGI
+  const actDate = fmtIso(p.lastSessionDate || p.lastDownloadDate);
+  if (actDate && el('infoDataAttivita')) el('infoDataAttivita').textContent = actDate;
+
+  // VRN: preferisce lastSessionVRN (ultima sessione VU) su lastVehicleVRN (current usage)
+  const vrn = p.lastVehicleVRN || p.lastSessionVRN;
+  if (vrn   && el('infoVeicoloScarico')) el('infoVeicoloScarico').textContent = vrn;
+
+  // Odometro
+  if (p.odometerEnd != null && el('infoOdometroScarico'))
+    el('infoOdometroScarico').textContent = p.odometerEnd.toLocaleString('it-IT') + ' km';
+
+  // Km percorsi nella sessione
+  if (p.odometerEnd != null && p.odometerBegin != null && el('infoKmScarico'))
+    el('infoKmScarico').textContent = (p.odometerEnd - p.odometerBegin).toLocaleString('it-IT') + ' km';
+}
+
+const SCHEDA_NUM = 'I100000342108'; // senza le ultime cifre di rinnovo/sostituzione
+let _ddd = [];
+
+async function caricaDdd(input) {
+  const files = [...input.files];
+  input.value = '';
+  _ddd = [];
+  const box = $('dddEsito');
+  box.replaceChildren();
+  for (const file of files) {
+    let p = null;
+    try { p = DDD.parse(await file.arrayBuffer(), ['HD562HG']); } catch (e) {}
+    const card = document.createElement('div');
+    card.className = 'card ' + (p ? 'green' : 'gray');
+    const riga = (k, v) => {
+      const r = document.createElement('div'); r.className = 'info-row';
+      const a = document.createElement('span'); a.className = 'info-key'; a.textContent = k;
+      const b = document.createElement('span'); b.className = 'info-val'; b.textContent = v;
+      r.append(a, b); card.append(r);
+    };
+    riga('File', file.name);
+    if (!p) {
+      riga('Esito', 'Non riconosciuto: nessun dato registrato');
+      box.append(card); continue;
+    }
+    const n = _ddd.length;
+    const data = DDD.proposedDate(file.name, file.lastModified, _today());
+    let mio = true;
+    if (p.tipo === 'scheda') {
+      mio = p.cardNumber.startsWith(SCHEDA_NUM);
+      riga('Tipo', 'Scheda conducente');
+      riga('Titolare', `${p.holderFirstname} ${p.holderSurname}`);
+      riga('N. scheda', p.cardNumber);
+      if (p.from) riga('Periodo', `${_fmt(p.from)} - ${_fmt(p.to)} (${p.days} giorni, ${p.km.toLocaleString('it-IT')} km)`);
+      if (p.vrn) riga('Veicolo', p.vrn);
+      if (!mio) riga('Attenzione', 'Scheda di un altro conducente: non si registra qui');
+    } else {
+      mio = p.vrn === 'HD562HG';
+      riga('Tipo', 'Unita di bordo (tachigrafo)');
+      riga('Targa', p.vrn || 'non trovata nel file');
+    }
+    _ddd.push({ file, p, mio });
+    if (mio) {
+      const lab = document.createElement('div'); lab.className = 'lbl';
+      lab.textContent = 'Data dello scarico (controlla prima di registrare)';
+      const inp = document.createElement('input'); inp.type = 'date'; inp.id = 'dddData' + n; inp.value = data; inp.max = _today();
+      inp.style.cssText = 'width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;margin:6px 0 10px';
+      const reg = document.createElement('button'); reg.className = 'btn-primary'; reg.textContent = 'Registra scarico';
+      reg.onclick = () => registraDdd(n);
+      const sav = document.createElement('button'); sav.className = 'btn-secondary'; sav.textContent = 'Salva copia in 13_TACHIGRAFO';
+      sav.onclick = () => salvaDdd(n);
+      card.append(lab, inp, reg, sav);
+    }
+    box.append(card);
+  }
+  box.scrollIntoView({ behavior: 'smooth' });
+}
+
+function registraDdd(n) {
+  const { p } = _ddd[n];
+  const data = $('dddData' + n).value;
+  if (!data || data > _today()) { showToast('Data non valida'); return; }
+  const scheda = p.tipo === 'scheda';
+  const inp = $(scheda ? 'inputDataScarico' : 'inputDataVu');
+  inp.value = data;
+  // uno scarico vecchio non deve sostituire quello piu recente
+  const ultimo = localStorage.getItem(scheda ? SCHEDA_KEY : VU_KEY);
+  if (ultimo && data < ultimo) { showToast('Esiste già uno scarico piu recente: ' + _fmt(ultimo)); return; }
+  if (scheda) {
+    updateCardDisplay({
+      holderFirstname: p.holderFirstname, holderSurname: p.holderSurname,
+      cardNumber: p.cardNumber, validityEnd: p.validityEnd,
+      lastSessionDate: p.to, lastVehicleVRN: p.vrn
+    });
+    if (p.last) $('infoKmScarico').textContent = p.last.km.toLocaleString('it-IT') + ' km';
+    $('infoOdometroScarico').textContent = '—';
+    if (p.days) $('infoGiorniBuf').textContent = `${p.days} giorni`;
+    registraScarico();
+  } else registraVu();
+}
+
+async function salvaDdd(n) {
+  const { file, p } = _ddd[n];
+  const data = $('dddData' + n).value.replace(/-/g, '');
+  const nome = p.tipo === 'scheda' ? `${data}_SCHEDA_AC.ddd` : `${data}_VU_HD562HG.ddd`;
+  try {
+    if (window.showSaveFilePicker) {
+      const h = await showSaveFilePicker({ id: 'tacho13', suggestedName: nome });
+      const w = await h.createWritable(); await w.write(file); await w.close();
+      showToast('Copia salvata — ' + h.name);
+    } else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(file); a.download = nome; a.click();
+      showToast('Copia scaricata — ' + nome);
+    }
+  } catch (e) {
+    if (e.name !== 'AbortError') showToast('Copia NON salvata: ' + e.message);
+  }
+}
 
 function ejectCard() {
   const box = document.getElementById('readerBox');
